@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ylmusic-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: PORT
+        value: 5000
+    healthCheckPath: /ping
+    # Render free tier: el servicio duerme tras 15 min sin tráfico.
+    # Usa UptimeRobot (gratis) para hacer ping a /ping cada 5 minutos.
